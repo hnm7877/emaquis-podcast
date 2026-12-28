@@ -26,12 +26,12 @@ if not key:
     print("❌ Secret HEYGEN_API_KEY absent.")
 else:
     h = {"X-Api-Key": key}
-    r = requests.get(f"{HEYGEN}/v2/user/remaining_quota", headers=h, timeout=30)
+    r = requests.get(f"{HEYGEN}/v3/users/me", headers=h, timeout=30)  # /v2/user/remaining_quota est retiré
     if r.status_code != 200:
         ok = False
         print(f"❌ Clé refusée par HeyGen ({r.status_code}) : {r.text[:200]}")
     else:
-        print(f"✅ Clé valide. Quota restant : {r.json().get('data', {}).get('remaining_quota')}")
+        print("✅ Clé valide. Compte HeyGen :", json.dumps(r.json().get("data", r.json()), ensure_ascii=False)[:600])
 
         groups = requests.get(f"{HEYGEN}/v2/avatar_group.list", headers=h, timeout=30).json()
         groups = (groups.get("data") or {}).get("avatar_group_list", [])
