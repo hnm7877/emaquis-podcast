@@ -40,6 +40,7 @@ E="video-agent/edits/short-$ID"
 rm -rf "$E"
 node $SKILL/short.mjs init "$E" --source "video-agent/takes/$ID.mp4"
 mkdir -p "$E/assets/logos" && cp assets/emaquis-logo.png "$E/assets/logos/emaquis.png"
+mkdir -p "$E/assets/sfx" && cp assets/sfx/*.mp3 "$E/assets/sfx/"   # bruitages CC0
 node $SKILL/short.mjs words "$E" fr
 node $SKILL/short.mjs prepare "$E"
 if [ -f "video-agent/specs/$ID.js" ]; then cp "video-agent/specs/$ID.js" "$E/source/spec.js"

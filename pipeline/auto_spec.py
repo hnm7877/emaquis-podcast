@@ -103,6 +103,13 @@ def main(short_id: str, edit_dir: str) -> None:
     # pas de punch-in : plans fixes, plus posés et plus pro (demande du 06/11)
     zoom = [[0, 1]]
 
+    SFX_FILES = [{"at": round(first_stop + .5, 2), "src": "assets/sfx/swoosh-court.mp3", "gain": -12, "peak": True}]
+    if brand_at:
+        SFX_FILES += [{"endAt": brand_at, "src": "assets/sfx/whoosh-deep.mp3", "gain": -16},
+                      {"at": brand_at, "src": "assets/sfx/impact-boom.mp3", "gain": -11, "peak": True}]
+    if sign_at:
+        SFX_FILES.append({"at": round(sign_at - .1, 2), "src": "assets/sfx/swoosh-court.mp3", "gain": -14, "peak": True})
+
     spec = {
         "title": EMOJI.sub("", short["title"]).strip(),
         "media": {},
@@ -114,7 +121,8 @@ def main(short_id: str, edit_dir: str) -> None:
         "scenes": scenes,
         # une musique différente d'un Short à l'autre (jamais deux fois la même d'affilée)
         "music": {"bed": short.get("music") or BEDS[sum(map(ord, short_id)) % len(BEDS)], "offset": 0},
-        "sfx": {"swish": 0, "accents": 0, "extra": [[brand_at, "pop", -6]] if brand_at else []},
+        # bruitages CC0 (tools/openverse.mjs) posés seulement sur les vrais moments : pas de bruit à chaque entrée
+        "sfx": {"swish": 0, "accents": 0, "files": SFX_FILES},
         "captions": {
             "replace": [[w, "E-Maquis"] for w in ["Emaki", "Emaquis", "E-Maki", "Imaki"]],
             "emph": short.get("emph", ["E-Maquis", "argent", "stock", "caisse"]),
